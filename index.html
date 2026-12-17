@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <!-- Saytning asosiy yo'li: `flutter build web --base-href /.../` bilan almashtiriladi. -->
+  <base href="/mydost-web/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="MyDost - bolalar uchun AI ta'lim ilovasi">
+
+  <!-- iPhone: "Ekranga qo'shish" qilinganda ilova kabi to'liq ekranda ochiladi. -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MyDost">
+  <meta name="theme-color" content="#5B4BFF">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>MyDost</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #5B4BFF; }
+    #yuklanmoqda {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      color: #fff; font: 800 22px/1.2 -apple-system, system-ui, sans-serif;
+    }
+    #yuklanmoqda img { width: 120px; height: 120px; border-radius: 28px; }
+  </style>
+</head>
+<body>
+  <div id="yuklanmoqda">
+    <img src="icons/Icon-192.png" alt="">
+    <div>MyDost yuklanmoqda...</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('yuklanmoqda');
+      if (el) el.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
