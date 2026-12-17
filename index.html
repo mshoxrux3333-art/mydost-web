@@ -31,12 +31,37 @@
   <div id="yuklanmoqda">
     <img src="icons/Icon-192.png" alt="">
     <div>MyDost yuklanmoqda...</div>
+    <div id="holat" style="font-weight:600;font-size:14px;opacity:.8;max-width:90vw;text-align:center"></div>
   </div>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var el = document.getElementById('yuklanmoqda');
-      if (el) el.remove();
-    });
+    (function () {
+      var t0 = Date.now();
+      function yopish() {
+        var el = document.getElementById('yuklanmoqda');
+        if (el) el.remove();
+      }
+      function holat(matn) {
+        var el = document.getElementById('holat');
+        if (el) el.textContent = matn;
+      }
+      window.addEventListener('flutter-first-frame', yopish);
+      // Ba'zi brauzerlarda hodisa kelmasa ham, ilova ko'rinishi paydo bo'lganda yopamiz.
+      new MutationObserver(function () {
+        if (document.querySelector('flutter-view, flt-glass-pane')) setTimeout(yopish, 1500);
+      }).observe(document.body, { childList: true, subtree: true });
+      // Xato bo'lsa ekranda ko'rsatamiz (sinov uchun).
+      window.addEventListener('error', function (e) {
+        holat('Xato: ' + (e.message || (e.target && (e.target.src || e.target.href)) || 'nomaʼlum'));
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        holat('Xato: ' + (e.reason && (e.reason.message || e.reason)));
+      });
+      setInterval(function () {
+        var s = Math.round((Date.now() - t0) / 1000);
+        var el = document.getElementById('holat');
+        if (el && el.textContent.indexOf('Xato') !== 0) el.textContent = s + ' soniya';
+      }, 1000);
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
